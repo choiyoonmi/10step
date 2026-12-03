@@ -189,7 +189,7 @@ app.post("/api/ocr", async (req, res) => {
     const resp = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: model, max_tokens: 4000, messages: [{ role: "user", content: content }] })
+      body: JSON.stringify({ model: model, max_tokens: 8000, messages: [{ role: "user", content: content }] })
     });
     const data = await resp.json();
     if (!resp.ok) return res.status(502).json({ error: "이미지 인식 오류: " + (data && data.error ? data.error.message : resp.status) });
